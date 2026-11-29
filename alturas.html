@@ -1340,59 +1340,121 @@
 
 
 
-<div class="botonEscala">
-  <a href="#" onclick="event.preventDefault(); document.getElementById('miAudioM1').play()">
-    ESCUCHE LA ESCALA MAYOR NATURAL
-  </a>
-  <audio id="miAudioM1">
-    <source src="audio/Mayor.mp3" type="audio/mpeg">
-  </audio>
+<style>
+  .escala-audio-lista { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; align-items: flex-start; }
+  .btn-escala-audio {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: transparent; color: #00b167;
+    border: 1px solid #00b167; border-radius: 8px;
+    padding: 10px 18px; font: inherit; font-size: 0.9rem;
+    letter-spacing: .03em; cursor: pointer;
+    transition: 0.3s;
+  }
+  .btn-escala-audio:hover { color: #95ffc1; border-color: #95ffc1; }
+  .btn-escala-audio.sonando { background: #00b167; color: #0b0c0e; border-color: #00b167; }
+  .btn-escala-icono { display: inline-block; width: 1em; text-align: center; }
+</style>
+
+<div class="escala-audio-lista">
+  <div class="escala-audio-item">
+    <button type="button" class="btn-escala-audio" data-audio="miAudioM1" aria-pressed="false">
+      <span class="btn-escala-icono" aria-hidden="true">▶</span>
+      <span>ESCUCHE LA ESCALA MAYOR NATURAL</span>
+    </button>
+    <audio id="miAudioM1" preload="none">
+      <source src="audio/Mayor.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+  <div class="escala-audio-item">
+    <button type="button" class="btn-escala-audio" data-audio="miAudioM2" aria-pressed="false">
+      <span class="btn-escala-icono" aria-hidden="true">▶</span>
+      <span>ESCUCHE LA ESCALA MAYOR ARTIFICIAL</span>
+    </button>
+    <audio id="miAudioM2" preload="none">
+      <source src="audio/MayorArtificial.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+  <div class="escala-audio-item">
+    <button type="button" class="btn-escala-audio" data-audio="miAudiom1" aria-pressed="false">
+      <span class="btn-escala-icono" aria-hidden="true">▶</span>
+      <span>ESCUCHE LA ESCALA MENOR ANTIGUA</span>
+    </button>
+    <audio id="miAudiom1" preload="none">
+      <source src="audio/menorAntigua.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+  <div class="escala-audio-item">
+    <button type="button" class="btn-escala-audio" data-audio="miAudiom2" aria-pressed="false">
+      <span class="btn-escala-icono" aria-hidden="true">▶</span>
+      <span>ESCUCHE LA ESCALA MENOR ARMÓNICA</span>
+    </button>
+    <audio id="miAudiom2" preload="none">
+      <source src="audio/menorArmonica.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+  <div class="escala-audio-item">
+    <button type="button" class="btn-escala-audio" data-audio="miAudiom3" aria-pressed="false">
+      <span class="btn-escala-icono" aria-hidden="true">▶</span>
+      <span>ESCUCHE LA ESCALA MENOR MELÓDICA</span>
+    </button>
+    <audio id="miAudiom3" preload="none">
+      <source src="audio/menorMelodica.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+  <div class="escala-audio-item">
+    <button type="button" class="btn-escala-audio" data-audio="miAudiom4" aria-pressed="false">
+      <span class="btn-escala-icono" aria-hidden="true">▶</span>
+      <span>ESCUCHE LA ESCALA MENOR BACHIANA</span>
+    </button>
+    <audio id="miAudiom4" preload="none">
+      <source src="audio/menorBachiana.mp3" type="audio/mpeg">
+    </audio>
+  </div>
 </div>
 
-<div class="botonEscala">
-  <a href="#" onclick="event.preventDefault(); document.getElementById('miAudioM2').play()">
-    ESCUCHE LA ESCALA MAYOR ARTIFICIAL
-  </a>
-  <audio id="miAudioM2">
-    <source src="audio/MayorArtificial.mp3" type="audio/mpeg">
-  </audio>
-</div>
+<script>
+(function () {
+  var botones = document.querySelectorAll('.btn-escala-audio');
 
-<div class="botonEscala">
-  <a href="#" onclick="event.preventDefault(); document.getElementById('miAudiom1').play()">
-    ESCUCHE LA ESCALA MENOR ANTIGUA
-  </a>
-  <audio id="miAudiom1">
-    <source src="audio/menorAntigua.mp3" type="audio/mpeg">
-  </audio>
-</div>
+  function marcar(btn, activo) {
+    btn.classList.toggle('sonando', activo);
+    btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    btn.querySelector('.btn-escala-icono').textContent = activo ? '■' : '▶';
+  }
 
-<div class="botonEscala">
-  <a href="#" onclick="event.preventDefault(); document.getElementById('miAudiom2').play()">
-    ESCUCHE LA ESCALA MENOR ARMÓNICA
-  </a>
-  <audio id="miAudiom2">
-    <source src="audio/menorArmonica.mp3" type="audio/mpeg">
-  </audio>
-</div>
+  function detener(audio, btn) {
+    audio.pause();
+    audio.currentTime = 0;
+    marcar(btn, false);
+  }
 
-<div class="botonEscala">
-  <a href="#" onclick="event.preventDefault(); document.getElementById('miAudiom3').play()">
-    ESCUCHE LA ESCALA MENOR MELÓDICA
-  </a>
-  <audio id="miAudiom3">
-    <source src="audio/menorMelodica.mp3" type="audio/mpeg">
-  </audio>
-</div>
+  botones.forEach(function (btn) {
+    var audio = document.getElementById(btn.dataset.audio);
+    if (!audio) return;
 
-<div class="botonEscala">
-  <a href="#" onclick="event.preventDefault(); document.getElementById('miAudiom4').play()">
-    ESCUCHE LA ESCALA MENOR BACHIANA
-  </a>
-  <audio id="miAudiom4">
-    <source src="audio/menorBachiana.mp3" type="audio/mpeg">
-  </audio>
-</div>
+    audio.addEventListener('ended', function () { marcar(btn, false); });
+
+    btn.addEventListener('click', function () {
+      var yaSuena = !audio.paused;
+
+      // frena todos los demás
+      botones.forEach(function (otro) {
+        var a = document.getElementById(otro.dataset.audio);
+        if (a && a !== audio) detener(a, otro);
+      });
+
+      if (yaSuena) {
+        detener(audio, btn);
+      } else {
+        audio.currentTime = 0;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { marcar(btn, false); });
+        marcar(btn, true);
+      }
+    });
+  });
+})();
+</script>
 
 
 
@@ -1490,12 +1552,6 @@
 
 </section>
 
-
-
-
-
-
-    
 
 <section id="acordes" >
   <h2>Escala Mayor y Acordes Tríada por Grado</h2>
@@ -1954,15 +2010,12 @@
   </div>
 
 </section>
-<br>
+
   <div class="submenus">
-<a href="#arriba">Ir arriba</a>
-</div>
+  <a href="#arriba">Ir arriba</a>
+  </div>
 
 
-
-
- 
   </main>
 
 
@@ -1973,23 +2026,20 @@
 
 
 
-
-
-
-<script>
+  <script>
   if (localStorage.getItem("autenticado") !== "true") {
     window.location.href = "index.html";
   }
-</script>
+  </script>
 
-<script>
+  <script>
   function cerrarSesion() {
     localStorage.removeItem("autenticado");
     window.location.href = "index.html";
   }
-</script>
+  </script>
 
-<script>
+  <script>
 if (localStorage.getItem("autenticado") !== "true") {
   window.location.href = "index.html";
 }
@@ -1998,9 +2048,9 @@ function cerrarSesion() {
   localStorage.removeItem("autenticado");
   window.location.href = "index.html";
 }
-</script>
+  </script>
 
-<script>
+  <script>
 const VF = Vex.Flow;
 
 const celulasBásico44 = [
@@ -2296,7 +2346,7 @@ function generar() {
   secuenciaAudio = construirSecuenciaAudio(compasesData, parseInt(document.getElementById("bpm").value));
   document.getElementById("btn-play").disabled = false;
 }
-</script>
+  </script>
 
   <!-- ──Intervalos ────────────────────────────────────────────── -->
 
@@ -2481,13 +2531,13 @@ nuevaPreguntaVisual();
 
   <script src="js/appNotasPentagrama.js"></script>
 
-
-
-
   <script src="js/app.js"></script>
+
   <script src=js/modalImg.js></script>
+
   <script src="js/escalasApp.js"></script>
-<script>
+
+  <script>
 (function () {
 
   /* ───────── ESCALAS ───────── */
@@ -2747,7 +2797,7 @@ stave.draw();
   eqNueva();
 
 })();
-</script>
+  </script>
 
   <script src="js/hamburguesa.js"></script>
 
