@@ -4,12 +4,37 @@
   <meta charset="UTF-8">
   <link rel="icon" href="img/ETMIV.ico" type="image/x-icon">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LECTURA Y ESCRITURA MUSICAL I</title>
+  <title>LECTURA Y ESCRITURA MUSICAL</title>
   <link rel="stylesheet" href="css/estilos.css">
 
   <style>
   .rojo{
     color: brown;
+  }
+
+  /* Tabla de asistencia */
+  .tabla-asistencia th,
+  .tabla-asistencia td.asistencia,
+  .tabla-asistencia td.porcentaje {
+    text-align: center;
+  }
+  .tabla-asistencia th small {
+    display: block;
+    font-weight: 400;
+    opacity: .7;
+  }
+  .tabla-asistencia td.asistencia {
+    min-width: 44px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .tabla-asistencia td.asistencia.presente { color: #4cc38a; }
+  .tabla-asistencia td.asistencia.ausente  { color: #ff6b6b; }
+  .tabla-asistencia td.porcentaje { font-weight: 700; }
+  .tabla-asistencia td.porcentaje.bajo { color: #ff6b6b; }
+  .tabla-asistencia th:first-child,
+  .tabla-asistencia td:first-child {
+    white-space: nowrap;
   }
 </style>
 </head>
@@ -18,7 +43,7 @@
 
   <aside class="sidebar">
   <div class="sidebar-header">
-    <h1>LECTURA Y ESCRITURA<br>MUSICAL I</h1>
+    <h1>LECTURA Y ESCRITURA<br>MUSICAL</h1>
     <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -27,16 +52,16 @@
   <div class="nav-contenido" id="nav-contenido">
     <nav>
       <ul>
-        <li><a href="aula.html">INTRODUCCIÓN, PROGRAMA Y CUADERNILLO DE ESTUDIO</a></li>
+        <li><a href="introduccion.html">INTRODUCCIÓN, MODALIDAD Y PROGRAMA</a></li>
       </ul>
       <h3>Materiales por temas</h3>
       <ul>
-        <li><a href="clase1.html">Ritmo</a></li>
-        <li><a href="clase2.html">Alturas musicales</a></li>
+        <li><a href="ritmo.html">Ritmo</a></li>
+        <li><a href="alturas.html">Alturas musicales</a></li>
       </ul>
       <h3>Información y comunicación</h3>
       <ul>
-        <li><a href="asistencia.html">Fechas y calificaciones de exámenes</a></li>
+        <li><a href="asistencia.html">Asistencia, fechas de exámenes y calificaciones</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
@@ -47,7 +72,7 @@
 
   <main class="contenido">
    
-    <h1>FECHAS Y CALIFICACIONES DE EXAMENES</h1>
+    <h1>ASISTENCIA, FECHAS DE EXÁMENES Y CALIFICACIONES</h1>
     
 
 <!-- ========================= -->
@@ -57,12 +82,216 @@
 <section>
  
 
+<h2>Asistencia</h2>
+<p>P = presente &nbsp;·&nbsp; A = ausente. Se requiere el 80% de asistencia para el certificado.</p>
+
+<div class="tabla-wrapper">
+  <table class="tabla tabla-asistencia" id="tablaAsistencia">
+    <thead>
+      <tr>
+        <th>Alumno</th>
+        <th>1<small>--/--</small></th>
+        <th>2<small>--/--</small></th>
+        <th>3<small>--/--</small></th>
+        <th>4<small>--/--</small></th>
+        <th>5<small>--/--</small></th>
+        <th>6<small>--/--</small></th>
+        <th>7<small>--/--</small></th>
+        <th>8<small>--/--</small></th>
+        <th>9<small>--/--</small></th>
+        <th>10<small>--/--</small></th>
+        <th>11<small>--/--</small></th>
+        <th>12<small>--/--</small></th>
+        <th>13<small>--/--</small></th>
+        <th>14<small>--/--</small></th>
+        <th>15<small>--/--</small></th>
+        <th>Asistencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+      <tr>
+        <td>---- ----</td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td contenteditable="true" class="asistencia"></td>
+        <td class="porcentaje">-</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<br>
+
 <h2>Fechas de exámenes</h2>
 <ul>
-  <li><p>23-06-2026. Dictado de intervalos. Dictado de escalas. Dictado rítmico. Reconocimiento de intervalos elegidos. Reconocimiento de escalas M y m.</p></li>
-  <li><p>08-09-2026. Escalas mayores y el círculo de 5tas.</p></li>
-  <li><p>20-10-2026. Dictado rítmico (ligaduras, puntillos y silencios). Dictado de intervalos (total de intervalos simples ascendentes). Dictado melódico en escala Mayor. Ejecución de rítmicos. Reconocimiento auditivo de acorde M y m.</p></li>
-  <li><p>03-11-2026</p></li>
+  <li><p>--/--/2027</p></li>
+  <li><p>--/--/2027</p></li>
+  <li><p>--/--/2027</p></li>
+  <li><p>--/--/2027</p></li>
 </ul>
       
     
@@ -76,10 +305,10 @@
     <thead>
       <tr>
         <th>Alumno</th>
-        <th>Examen Parcial 1 -23/06/2026-</th>
-        <th>Examen Parcial 2 -08/09/2026-</th>
-        <th>Examen Parcial 3 -20/10/2026-</th>
-        <th>Examen Parcial 4 -03/11/2026</th>
+        <th>Examen Parcial 1 --/--/2027</th>
+        <th>Examen Parcial 2 --/--/2027</th>
+        <th>Examen Parcial 3 --/--/2027</th>
+        <th>Examen Parcial 4 --/--/2027</th>
      
 
         <th>Promedio</th>
@@ -88,9 +317,9 @@
     <tbody>
 
       <tr>
-        <td>Gustavo, Dall Armellina</td>
-        <td contenteditable="true">9.5</td>
-        <td contenteditable="true">10</td>
+        <td>---- ----</td>
+        <td contenteditable="true"></td>
+        <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
@@ -98,45 +327,45 @@
       </tr>
  
          <tr>
-        <td>Marquesano, Ramón</td>
-        <td contenteditable="true">6</td>
-        <td contenteditable="true" class="rojo">A Recuperar</td>
+        <td>---- ----</td>
+        <td contenteditable="true"></td>
+        <td contenteditable="true" class="rojo"></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
         <td class="promedio"></td>
 
          <tr>
-        <td>Miranda, Edgardo</td>
-        <td contenteditable="true">8.5</td>
-        <td contenteditable="true">10</td>
+        <td>---- ----</td>
+        <td contenteditable="true"></td>
+        <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
         <td class="promedio"></td>
 
          <tr>
-        <td>Salevich, Carolina</td>
-        <td contenteditable="true">8</td>
-        <td contenteditable="true">6.25</td>
+        <td>---- ----</td>
+        <td contenteditable="true"></td>
+        <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
         <td class="promedio"></td>
 
          <tr>
-        <td>Saúl, Narciso</td>
-        <td contenteditable="true" class="rojo">A recuperar</td>
-        <td contenteditable="true">6,25</td>
+        <td>---- ----</td>
+        <td contenteditable="true" class="rojo"></td>
+        <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
         <td class="promedio"></td>
 
          <tr>
-        <td>Olivella, Araceli</td>
-        <td contenteditable="true" class="rojo">A Recuperar</td>
-        <td contenteditable="true" class="rojo">A Recuperar</td></td>
+        <td>---- ----</td>
+        <td contenteditable="true" class="rojo"></td>
+        <td contenteditable="true" class="rojo"></td></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
@@ -144,9 +373,9 @@
       </tr>
 
        <tr>
-        <td>Slucky, Saúl</td>
-        <td contenteditable="true">8</td>
-        <td contenteditable="true">7</td>
+        <td>---- ----</td>
+        <td contenteditable="true"></td>
+        <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
@@ -154,9 +383,9 @@
       </tr>
 
       <tr>
-        <td>Procopio, Marcos</td>
-        <td contenteditable="true">7</td>
-        <td contenteditable="true">6,5</td>
+        <td>---- ----</td>
+        <td contenteditable="true"></td>
+        <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
@@ -164,9 +393,9 @@
       </tr>
 
       <tr>
-        <td>Beteta Torres, Daniel</td>
-        <td contenteditable="true">8</td>
-        <td contenteditable="true">7.50</td>
+        <td>---- ----</td>
+        <td contenteditable="true"></td>
+        <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         <td contenteditable="true"></td>
         
@@ -303,29 +532,38 @@ document.querySelectorAll("#tablaNotas tbody tr").forEach(fila => {
 </script>
 
 <script>
-function calcularAsistencia() {
+function actualizarAsistencia(fila) {
+  const celdas = fila.querySelectorAll(".asistencia");
+  let presentes = 0;
+  let registradas = 0;
 
-  document.querySelectorAll(".tabla-asistencia tbody tr")
-    .forEach(fila => {
+  celdas.forEach(celda => {
+    const v = celda.innerText.trim().toUpperCase();
+    celda.classList.toggle("presente", v === "P");
+    celda.classList.toggle("ausente", v === "A");
+    if (v === "P") { presentes++; registradas++; }
+    if (v === "A") { registradas++; }
+  });
 
-      const celdas = fila.querySelectorAll(".asistencia");
-      let presentes = 0;
-
-      celdas.forEach(celda => {
-        if (celda.innerText.trim() === "P") {
-          presentes++;
-        }
-      });
-
-      let porcentaje = (presentes / celdas.length) * 100;
-
-      fila.querySelector(".porcentaje").innerText =
-        porcentaje.toFixed(0) + "%";
-    });
+  const out = fila.querySelector(".porcentaje");
+  if (registradas === 0) {
+    out.innerText = "-";
+    out.classList.remove("bajo");
+    return;
+  }
+  const pct = Math.round((presentes / registradas) * 100);
+  out.innerText = pct + "%";
+  out.classList.toggle("bajo", pct < 80);
 }
 
-// Calcular automáticamente al cargar la página
-document.addEventListener("DOMContentLoaded", calcularAsistencia);
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".tabla-asistencia tbody tr").forEach(fila => {
+    fila.querySelectorAll(".asistencia").forEach(celda => {
+      celda.addEventListener("input", () => actualizarAsistencia(fila));
+    });
+    actualizarAsistencia(fila);
+  });
+});
 </script>
 <script src="js/hamburguesa.js"></script>
 
